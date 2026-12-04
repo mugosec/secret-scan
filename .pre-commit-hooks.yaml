@@ -1,0 +1,7 @@
+- id: secret-scan
+  name: secret-scan (staged diff secrets check)
+  description: Scan staged git changes for leaked API keys, tokens, and private keys
+  entry: secret-scan staged .
+  language: python
+  pass_filenames: false
+  stages: [pre-commit]

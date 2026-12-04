@@ -1,0 +1,44 @@
+name: "secret-scan"
+description: "Zero-dependency codebase and git-history secrets scanner with SARIF support"
+author: "mugosec"
+
+inputs:
+  path:
+    description: "Directory or file to scan"
+    required: false
+    default: "."
+  format:
+    description: "Output format: terminal, json, or sarif"
+    required: false
+    default: "terminal"
+  severity:
+    description: "Minimum severity threshold (CRITICAL, HIGH, MEDIUM, LOW)"
+    required: false
+    default: "LOW"
+  sarif-file:
+    description: "Optional file path to write SARIF output when format=sarif"
+    required: false
+    default: "secret-scan.sarif"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install secret-scan
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Run secret-scan
+      shell: bash
+      run: |
+        if [ "${{ inputs.format }}" = "sarif" ]; then
+          set +e
+          secret-scan scan "${{ inputs.path }}" --format sarif --severity "${{ inputs.severity }}" > "${{ inputs.sarif-file }}"
+          CODE=$?
+          set -e
+          exit $CODE
+        else
+          secret-scan scan "${{ inputs.path }}" --format "${{ inputs.format }}" --severity "${{ inputs.severity }}"
+        fi

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secret-scan"
+version = "1.2.0"
+description = "Zero-dependency secrets scanner for codebases, staged diffs, and git history (SARIF, AI/Cloud/Web3 rules, Shannon entropy)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "mugosec"}]
+keywords = ["security", "secrets", "scanner", "devsecops", "sarif", "pre-commit", "appsec", "web3"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/mugosec/secret-scan"
+Repository = "https://github.com/mugosec/secret-scan"
+Issues = "https://github.com/mugosec/secret-scan/issues"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+secret-scan = "secret_scan.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
