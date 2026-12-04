@@ -21,6 +21,41 @@ Built for AppSec teams, DevSecOps pipelines, and Web2/Web3 developers. Runs clea
 
 ---
 
+## Example Output
+
+```text
+$ secret-scan scan tests/fixtures/fake_secrets.py --no-color
+
+  Secrets Scanner v1.2.0 · mugosec · github.com/mugosec/secret-scan
+
+  Scanning: tests/fixtures/fake_secrets.py
+
+  [!] CRITICAL (1)
+  ──────────────────────────────────────────────────────────
+  OpenSSH Private Key
+    Service  : Cryptography
+    Location : tests/fixtures/fake_secrets.py:15
+    Match    : -----B...----
+
+  [!] HIGH (1)
+  ──────────────────────────────────────────────────────────
+  Hardcoded Secret
+    Service  : Generic
+    Location : tests/fixtures/fake_secrets.py:5
+    Match    : SECRET...EMI"
+
+────────────────────────────────────────────────────────────
+  SCAN COMPLETE
+────────────────────────────────────────────────────────────
+  Files scanned   : 1
+  Lines scanned   : 15
+  Time elapsed    : 0.02s
+
+  Findings        : 2 (CRITICAL: 1, HIGH: 1)
+```
+
+---
+
 ## Quick Start
 
 ```bash
